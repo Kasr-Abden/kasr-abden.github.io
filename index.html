@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قصر عابدين  | Kasr-Abden Fashion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Cairo', 'Inter', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 pb-16 antialiased">
+
+  <!-- ========================================================= -->
+  <!-- 1. إعدادات المتجر والمنتجات (عدّل بياناتك هنا بسهولة)      -->
+  <!-- ========================================================= -->
+  <script>
+    const SHOP_DATA = {
+      nameAr: "قصر عابدين",
+      nameEn: "Kasr-Abden Fashion",
+      taglineAr: "تشكيلة مختارة بعناية لإطلالة عصرية",
+      taglineEn: "Curated styles for a modern look",
+      // اكتب رقم الواتساب بكود الدولة بدون + أو مسافات (مثال: 201012345678)
+      whatsappNumber: "201206738041",
+      currencyAr: "ج.م",
+      currencyEn: "EGP",
+
+      categories: [
+        { id: "all", labelAr: "الكل", labelEn: "All" },
+        { id: "بطاطس", labelAr: "بطاطس", labelEn: "btats" },
+        { id: "dresses", labelAr: "فساتين", labelEn: "Dresses" },
+        { id: "sets", labelAr: "أطقم كاملة", labelEn: "Sets" },
+        { id: "tops", labelAr: "بلوزات", labelEn: "Tops" },
+        { id: "outerwear", labelAr: "كارديجان", labelEn: "Outerwear" }
+      ],
+
+      // قائمة المنتجات: لإضافة منتج انسخ بلوك { ... } وغيّر البيانات
+      // للخصم: غيّر oldPrice للسعر القديم (مثلا 950) وخلي price السعر بعد الخصم (800)
+      outfits: [
+        {
+          id: 1,
+          nameAr: "فستان كتان بيج صيفي",
+          nameEn: "Beige Summer Linen Dress",
+          descAr: "فستان طويل من الكتان الطبيعي الناعم بقصة مريحة وحزام خصر قابل للتعديل.",
+          descEn: "Breathable natural linen maxi dress with an adjustable waist belt.",
+          price: 800,
+          oldPrice: 900, // السعر قبل الخصم (مثلا 950) أو null لو مفيش خصم
+          category: "بطاطس",
+          soldOut: false,
+          images: [
+            "yellow.jpeg",
+            "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=800&q=80"
+          ],
+          sizes: [
+            { size: "50 / 60", inStock: true },
+            { size: "M", inStock: true },
+            { size: "L", inStock: false },
+            { size: "XL", inStock: true }
+          ]
+        },
+        {
+          id: 2,
+          nameAr: "طقم قطن أوف وايت (قطعتين)",
+          nameEn: "Off-White Cotton Two-Piece Set",
+          descAr: "طقم عملي وأنيق مكون من قميص واسع وبنطلون بقصة مستقيمة من القطن المصري.",
+          descEn: "Chic oversized shirt and straight-leg trousers crafted from Egyptian cotton.",
+          price: 1150,
+          oldPrice: null, // السعر قبل الخصم (مثلا 950) أو null لو مفيش خصم
+          category: "sets",
+          soldOut: false,
+          images: [
+            "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&q=80"
+          ],
+          sizes: [
+            { size: "S", inStock: false },
+            { size: "M", inStock: true },
+            { size: "L", inStock: true },
+            { size: "XL", inStock: false }
+          ]
+        },
+        {
+          id: 3,
+          nameAr: "بلوزة ستان زيتوني",
+          nameEn: "Olive Satin Blouse",
+          descAr: "بلوزة ناعمة بلمعة هادئة وأكمام واسعة تناسب الإطلالات الرسمية والكاجوال.",
+          descEn: "Soft satin blouse with subtle sheen and relaxed sleeves.",
+          price: 620,
+          oldPrice: null, // السعر قبل الخصم (مثلا 950) أو null لو مفيش خصم
+          category: "tops",
+          soldOut: false,
+          images: [
+            "https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=800&q=80"
+          ],
+          sizes: [
+            { size: "S", inStock: true },
+            { size: "M", inStock: true },
+            { size: "L", inStock: true },
+            { size: "XL", inStock: true }
+          ]
+        },
+        {
+          id: 4,
+          nameAr: "كارديجان صوف خفيف",
+          nameEn: "Lightweight Knit Cardigan",
+          descAr: "كارديجان مفتوح بخامة ناعمة وخفيفة مثالي للتنسيق فوق الفساتين.",
+          descEn: "Open-front lightweight knit cardigan designed for effortless layering.",
+          price: 780,
+          oldPrice: null, // السعر قبل الخصم (مثلا 950) أو null لو مفيش خصم
+          category: "outerwear",
+          soldOut: true,
+          images: [
+            "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=800&q=80"
+          ],
+          sizes: [
+            { size: "S", inStock: false },
+            { size: "M", inStock: false },
+            { size: "L", inStock: false }
+          ]
+        }
+      ]
+    };
+  </script>
+
+  <!-- الهيدر -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div>
+        <h1 id="shop-name" class="font-bold text-lg text-stone-900"></h1>
+        <p id="shop-tagline" class="text-[11px] text-stone-500 hidden sm:block"></p>
+      </div>
+      <button onclick="toggleLang()" class="px-3.5 py-1.5 rounded-full border border-stone-200 text-xs font-bold text-stone-700 hover:bg-stone-100">
+        <span id="lang-btn">English</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- البحث والأقسام -->
+  <section class="max-w-5xl mx-auto px-4 pt-5 pb-3 space-y-4">
+    <input id="search-input" type="text" oninput="renderOutfits()" class="w-full bg-white border border-stone-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-stone-400" />
+    <div id="categories-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+  </section>
+
+  <!-- شبكة المنتجات -->
+  <main class="max-w-5xl mx-auto px-4 pt-2">
+    <div id="outfits-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 sm:gap-5"></div>
+  </main>
+
+  <!-- نافذة تفاصيل المنتج -->
+  <div id="product-modal" onclick="closeModal()" class="fixed inset-0 z-50 bg-black/60 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div onclick="event.stopPropagation()" class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="relative aspect-[3/4] max-h-[50vh] w-full bg-stone-100">
+        <img id="modal-img" src="" class="w-full h-full object-cover" />
+        <button onclick="closeModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/90 text-stone-900 font-bold shadow">✕</button>
+      </div>
+      <div id="modal-thumbs" class="flex gap-2 px-5 pt-3"></div>
+      <div class="p-5 space-y-5">
+        <div class="flex justify-between gap-4">
+          <div>
+            <h2 id="modal-title" class="text-xl font-bold"></h2>
+            <p id="modal-desc" class="text-sm text-stone-600 mt-1.5"></p>
+          </div>
+          <div class="text-end shrink-0">
+            <span id="modal-price" class="text-xl font-bold"></span>
+            <span id="modal-currency" class="text-xs text-stone-500 block"></span>
+          </div>
+        </div>
+        <div>
+          <p id="size-label" class="text-sm font-bold mb-2.5"></p>
+          <div id="modal-sizes" class="flex flex-wrap gap-2.5"></div>
+        </div>
+        <div id="modal-cta"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let lang = "ar";
+    let activeCategory = "all";
+    let currentOutfit = null;
+    let selectedSize = null;
+
+    function toggleLang() {
+      lang = lang === "ar" ? "en" : "ar";
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.documentElement.lang = lang;
+      renderAll();
+    }
+
+    function renderAll() {
+      const isAr = lang === "ar";
+      document.getElementById("shop-name").textContent = isAr ? SHOP_DATA.nameAr : SHOP_DATA.nameEn;
+      document.getElementById("shop-tagline").textContent = isAr ? SHOP_DATA.taglineAr : SHOP_DATA.taglineEn;
+      document.getElementById("lang-btn").textContent = isAr ? "English" : "عربي";
+      document.getElementById("search-input").placeholder = isAr ? "ابحثي عن فستان، طقم، بلوزة..." : "Search outfits...";
+
+      // الأقسام
+      const catBar = document.getElementById("categories-bar");
+      catBar.innerHTML = SHOP_DATA.categories.map(c => `
+        <button onclick="selectCategory('${c.id}')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${
+          activeCategory === c.id ? "bg-stone-900 text-white" : "bg-white text-stone-600 border border-stone-200"
+        }">${isAr ? c.labelAr : c.labelEn}</button>
+      `).join("");
+
+      renderOutfits();
+    }
+
+    function selectCategory(id) {
+      activeCategory = id;
+      renderAll();
+    }
+
+    function renderOutfits() {
+      const isAr = lang === "ar";
+      const q = document.getElementById("search-input").value.toLowerCase().trim();
+      const filtered = SHOP_DATA.outfits.filter(item => {
+        const matchCat = activeCategory === "all" || item.category === activeCategory;
+        const matchSearch = !q || item.nameAr.toLowerCase().includes(q) || item.nameEn.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById("outfits-grid");
+      grid.innerHTML = filtered.map(item => {
+        const available = !item.soldOut && item.sizes.some(s => s.inStock);
+        return `
+          <div onclick="openModal(${item.id})" class="bg-white rounded-2xl overflow-hidden border border-stone-200/70 shadow-sm cursor-pointer flex flex-col">
+            <div class="relative aspect-[3/4] bg-stone-100">
+              <img src="${item.images[0]}" class="w-full h-full object-cover ${!available ? 'opacity-70 grayscale' : ''}" />
+              ${!available ? `<span class="absolute top-2.5 ${isAr ? 'right-2.5' : 'left-2.5'} bg-stone-900 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">${isAr ? 'نفذت الكمية' : 'Sold Out'}</span>` : ''}
+            </div>
+            <div class="p-3">
+              <h2 class="font-bold text-sm line-clamp-1">${isAr ? item.nameAr : item.nameEn}</h2>
+              <p class="mt-1 font-bold text-sm">${item.oldPrice ? `<span class="text-xs font-normal text-stone-400 line-through ${isAr ? 'ml-1.5' : 'mr-1.5'}">${item.oldPrice}</span>` : ''}${item.price} <span class="text-xs font-normal text-stone-500">${isAr ? SHOP_DATA.currencyAr : SHOP_DATA.currencyEn}</span></p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openModal(id) {
+      currentOutfit = SHOP_DATA.outfits.find(o => o.id === id);
+      selectedSize = null;
+      const modal = document.getElementById("product-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      updateModalContent(0);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("product-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function updateModalContent(imgIdx) {
+      const isAr = lang === "ar";
+      const o = currentOutfit;
+      document.getElementById("modal-img").src = o.images[imgIdx];
+      document.getElementById("modal-title").textContent = isAr ? o.nameAr : o.nameEn;
+      document.getElementById("modal-desc").textContent = isAr ? o.descAr : o.descEn;
+      document.getElementById("modal-price").innerHTML = (o.oldPrice ? `<span class="text-sm font-normal text-stone-400 line-through block">${o.oldPrice}</span>` : "") + o.price;
+      document.getElementById("modal-currency").textContent = isAr ? SHOP_DATA.currencyAr : SHOP_DATA.currencyEn;
+      document.getElementById("size-label").textContent = isAr ? "اختاري المقاس:" : "Select Size:";
+
+      document.getElementById("modal-thumbs").innerHTML = o.images.length > 1
+        ? o.images.map((src, idx) => `<img onclick="updateModalContent(${idx})" src="${src}" class="w-14 h-16 rounded-lg object-cover cursor-pointer border-2 ${idx === imgIdx ? 'border-stone-900' : 'border-transparent opacity-60'}" />`).join("")
+        : "";
+
+      document.getElementById("modal-sizes").innerHTML = o.sizes.map(s => {
+        const ok = !o.soldOut && s.inStock;
+        const active = selectedSize === s.size;
+        return `<button ${!ok ? 'disabled' : ''} onclick="pickSize('${s.size}')" class="min-w-[52px] h-11 px-3.5 rounded-xl text-sm font-bold border ${
+          !ok ? 'bg-stone-100 text-stone-300 line-through cursor-not-allowed' : active ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-800 border-stone-300'
+        }">${s.size}</button>`;
+      }).join("");
+
+      const cta = document.getElementById("modal-cta");
+      if (o.soldOut) {
+        cta.innerHTML = `<button disabled class="w-full py-3.5 rounded-2xl bg-stone-200 text-stone-500 font-bold text-sm">${isAr ? 'نفذت الكمية' : 'Sold Out'}</button>`;
+      } else if (selectedSize) {
+        const msg = encodeURIComponent(`مرحباً، أرغب في طلب:\n- الموديل: ${o.nameAr}\n- المقاس: ${selectedSize}\n- السعر: ${o.price} ${SHOP_DATA.currencyAr}`);
+        cta.innerHTML = `<a href="https://wa.me/${SHOP_DATA.whatsappNumber}?text=${msg}" target="_blank" class="block text-center w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">اشتري عبر واتساب</a>`;
+      } else {
+        cta.innerHTML = `<button disabled class="w-full py-3.5 rounded-2xl bg-stone-200 text-stone-400 font-bold text-sm">اشتري عبر واتساب (اختاري المقاس أولاً)</button>`;
+      }
+    }
+
+    function pickSize(size) {
+      selectedSize = size;
+      updateModalContent(0);
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
